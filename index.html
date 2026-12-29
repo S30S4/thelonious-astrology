@@ -1,40 +1,122 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="theme-color" content="#0a0c13" />
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>THELONIOUS — Written in the Stars</title>
 <style>
-:root{color-scheme:dark;--bg:#0a0c13;--gold:#d5bd8a;--text:#eae5dd;--muted:#a7a19b;--line:#514834}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#27253c 0%,#0a0c13 60%);min-height:100vh;color:var(--text);font-family:Georgia,'Noto Serif KR',serif}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.6;background-image:radial-gradient(1px 1px at 9% 18%,#e5dcc8 99%,transparent),radial-gradient(1px 1px at 63% 9%,#e5dcc8 99%,transparent),radial-gradient(1px 1px at 81% 46%,#e5dcc8 99%,transparent),radial-gradient(2px 2px at 26% 75%,#e5dcc8 99%,transparent),radial-gradient(1px 1px at 90% 84%,#e5dcc8 99%,transparent);background-size:310px 300px}main{position:relative;max-width:670px;margin:auto;padding:72px 22px 90px}.ornament{font-size:31px;color:var(--gold);text-align:center;letter-spacing:8px}.eyebrow{text-align:center;color:var(--gold);font:11px/2 Arial,sans-serif;letter-spacing:.3em;margin:24px 0 10px}h1{text-align:center;font-weight:400;letter-spacing:.075em;font-size:clamp(37px,7vw,65px);margin:0 0 8px}.subtitle{text-align:center;color:var(--muted);font-size:14px;line-height:1.9;margin:0 0 42px}.panel{border:1px solid var(--line);background:#11131bd9;padding:clamp(22px,5vw,42px);box-shadow:0 20px 60px #0005}.panel h2{font-size:18px;font-weight:400;margin:0 0 8px;color:var(--gold)}.help{color:var(--muted);font-size:12px;line-height:1.8;margin:0 0 23px}label{display:block;margin:17px 0 7px;font:12px Arial,sans-serif;color:#e5d9c3;letter-spacing:.05em}input{width:100%;border:1px solid #575061;background:#161924;color:#f0ece5;padding:13px 12px;border-radius:2px;font-size:15px}input:focus{outline:1px solid var(--gold)}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{font-size:12px;color:var(--muted);line-height:1.6}.button{display:block;width:100%;margin-top:24px;padding:15px;background:var(--gold);color:#17130c;font-weight:700;border:0;cursor:pointer;letter-spacing:.08em}.button.secondary{margin-top:10px;background:transparent;color:var(--gold);border:1px solid var(--gold)}.button:hover{filter:brightness(1.1)}.result{display:none;margin-top:24px;border-top:1px solid var(--line);padding-top:20px}.result.visible{display:block}pre{white-space:pre-wrap;word-break:break-word;font:12px/1.8 ui-monospace,Consolas,monospace;background:#090b10;border:1px solid #474052;padding:15px;color:#e8e3d8}.notice{font-size:12px;color:#bcb5a8;line-height:1.8}.quote{text-align:center;margin:36px 0;color:#d3c6b1;font-size:14px;line-height:2}footer{text-align:center;color:#807c7f;font:11px/1.9 Arial,sans-serif;margin-top:30px}@media(max-width:460px){.row{grid-template-columns:1fr}main{padding-top:45px}}
-</style>
-</head>
-<body>
-<main>
-<div class="ornament" aria-hidden="true">✦ ☾ ✦</div>
-<div class="eyebrow">THELONIOUS · ASTROLOGY</div>
-<h1>Written in the Stars</h1>
-<p class="subtitle">당신이 태어난 순간의 하늘을 찾아서.<br />별들이 무슨 말을 하는지 궁금해?</p>
-<section class="panel">
-<h2>Ⅰ. Birth details</h2>
-<p class="help">텔로니어스에게 가져갈 출생 정보를 정리합니다.<br />아직 천체 계산 기능은 연결되지 않은 첫 버전입니다.</p>
-<form id="birth-form">
-<label for="date">출생일 · Birth date</label>
-<input id="date" type="date" required />
-<div class="row"><div><label for="time">출생 시각 · Local time</label><input id="time" type="time" /></div><div><label for="country">출생 국가 · Country</label><input id="country" autocomplete="country-name" placeholder="대한민국" required /></div></div>
-<label for="city">출생 도시 · City</label><input id="city" placeholder="서울특별시" required />
-<p class="hint">태어난 시간을 모르면 비워두세요. 정확한 상승궁과 하우스 계산에는 출생 시각이 필요합니다.</p>
-<button class="button" type="submit">CREATE MY RECORD ✦</button>
-</form>
-<div class="result" id="result" aria-live="polite"><h2>Ⅱ. Your record</h2><p class="notice">아래 내용은 입력 정보의 정리본이며, 출생차트 계산 결과가 아닙니다.</p><pre id="record"></pre><button class="button secondary" type="button" id="copy">COPY FOR THELONIOUS</button><p class="hint" id="copy-state"></p></div>
-</section>
-<p class="quote">“흐음, 이제 태어난 날은 알겠고.<br />별이 뭐라고 했는지는 조금 더 기다려 봐요.”</p>
-<footer>THELONIOUS · PROTOTYPE 01<br />출생 정보는 이 페이지에서 저장하거나 서버로 전송하지 않습니다.<br />점성술 해석은 오락 및 자기성찰을 위한 것입니다.</footer>
-</main>
+:root{color-scheme:dark;--bg:#0b0d15;--gold:#d5bd8a;--text:#eee9df;--muted:#aaa49c;--line:#514834}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 50% 0%,#25243a,#0b0d15 65%);font-family:Georgia,'Noto Serif KR',serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.36;background-image:radial-gradient(1px 1px at 10% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 66% 8%,#fff 99%,transparent),radial-gradient(1px 1px at 84% 65%,#fff 99%,transparent);background-size:250px 245px}
+main{position:relative;max-width:760px;margin:auto;padding:65px 20px 90px}header{text-align:center}.ornament{font-size:30px;color:var(--gold)}.eyebrow{font:11px Arial,sans-serif;color:var(--gold);letter-spacing:.3em;margin-top:23px}
+h1{font-weight:400;font-size:clamp(35px,7vw,58px);letter-spacing:.04em;margin:12px 0}.subtitle{font-size:14px;line-height:1.8;color:var(--muted);margin:0 0 36px}
+.panel{background:#11141edb;border:1px solid var(--line);padding:clamp(20px,5vw,36px)}h2{font-weight:400;color:var(--gold);font-size:19px;margin:0 0 14px}
+p{line-height:1.7}.help,.hint{font-size:12px;color:var(--muted);line-height:1.8}label{display:block;font:12px Arial,sans-serif;color:#e6dac2;margin:18px 0 8px}
+input,select{width:100%;padding:12px;background:#181c29;border:1px solid #595466;color:var(--text);font-size:15px;border-radius:2px}input:focus,select:focus{outline:1px solid var(--gold)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.button{border:0;background:var(--gold);color:#1d180f;padding:13px 16px;cursor:pointer;font-weight:700;letter-spacing:.05em;min-height:42px}.button:disabled{opacity:.55;cursor:wait}.button.outline{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.full{width:100%;margin-top:18px}.cityrow{display:flex;gap:8px}.cityrow input{flex:1;min-width:0}.cityrow button{flex:none}
+#cities{margin-top:8px;display:grid;gap:5px}.city-option{border:1px solid #5d5666;background:#1c1b28;color:#ddd5c8;padding:10px;text-align:left;cursor:pointer}
+#city-selected{color:#e0c99a;font-size:12px;margin:7px 0}.notice{padding:12px;border-left:2px solid var(--gold);background:#1b1b29;color:#dfd1bd;font-size:12px;line-height:1.7}
+#result{display:none;margin-top:28px;padding-top:25px;border-top:1px solid var(--line)}#result.show{display:block}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;border-bottom:1px solid #363442;padding:10px 5px}th{color:var(--gold);font-weight:400}
+pre{white-space:pre-wrap;word-break:break-word;background:#080a11;border:1px solid #444051;padding:14px;font:12px/1.7 Consolas,monospace}
+footer{text-align:center;color:#969097;font-size:11px;line-height:1.9;margin-top:35px}.quote{text-align:center;color:#d8c6a5;font-size:14px;margin:30px 0}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.cityrow{flex-wrap:wrap}.cityrow button{width:100%}main{padding-top:35px}}
+</style></head><body><main>
+<header><div class="ornament">✦ ☾ ✦</div><div class="eyebrow">THELONIOUS · ASTROLOGY</div><h1>Written in the Stars</h1><p class="subtitle">당신이 태어난 순간의 하늘을 찾아서.<br>별들이 무슨 말을 하는지 궁금해?</p></header>
+<section class="panel"><h2>Ⅰ. Birth details</h2><p class="help">출생 정보를 입력하면 실제 천문 계산에 기반한 행성 배치와 주요 애스펙트를 작성합니다. 결과는 텔로니어스에게 복사해 가져갈 수 있어요.</p>
+<form id="form">
+<label for="date">출생일 · Birth date</label><input id="date" type="date" min="1900-01-01" max="2099-12-31" required>
+<div class="grid"><div><label for="time">출생 시각 · Local time</label><input id="time" type="time" required></div><div><label for="city">출생 도시 · City</label><input id="city" placeholder="Seoul / 서울" required></div></div>
+<label>출생 도시 검색 · 정확한 위치와 당시 시간대 확인</label>
+<div class="cityrow"><button type="button" id="search" class="button outline">도시 검색</button><span id="city-selected" role="status"></span></div><div id="cities"></div>
+<p class="hint">국가 이름도 함께 검색할 수 있어요. 검색 결과에서 정확한 도시를 선택해야 합니다. 출생 시각을 모르면 정확한 차트 계산 대신 기존 기본 운세를 이용해 주세요.</p>
+<button id="calculate" type="submit" class="button full">CALCULATE MY STARS ✦</button><p id="feedback" role="status" class="hint"></p></form>
+<div id="result" aria-live="polite"><h2>Ⅱ. Your star record</h2>
+<div class="notice" id="metadata"></div><h2 style="margin-top:24px">Planetary positions · 행성 위치</h2>
+<table><thead><tr><th>천체</th><th>별자리</th><th>위치</th></tr></thead><tbody id="planet-rows"></tbody></table>
+<h2 style="margin-top:24px">Major aspects · 주요 각</h2><div id="aspects" class="hint"></div>
+<h2 style="margin-top:24px">Ⅲ. For Thelonious</h2><p class="hint">아래 기록을 복사해서 텔로니어스에게 붙여 넣으세요.</p><pre id="record"></pre><button type="button" id="copy" class="button outline full">COPY FOR THELONIOUS</button><p id="copy-state" class="hint"></p>
+</div></section><p class="quote">“오호. 태어난 순간부터 별들이 꽤 바빴네?”</p>
+<footer>THELONIOUS · CHART BETA 02<br>천체 위치: Astronomy Engine · Tropical Zodiac · 지구중심 황경(날짜 기준)<br>출생정보는 사이트에 저장하지 않습니다. 도시 검색 시 검색어가 Open-Meteo로 전송됩니다.<br>점성술 해석은 오락 및 자기성찰을 위한 것입니다. 계산 결과는 전문 천문·점성술 서비스와 대조해 주세요.</footer></main>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
 <script>
-const form=document.querySelector('#birth-form');const result=document.querySelector('#result');const rec=document.querySelector('#record');const copy=document.querySelector('#copy');const status=document.querySelector('#copy-state');
-form.addEventListener('submit',e=>{e.preventDefault();const date=document.querySelector('#date').value;const time=document.querySelector('#time').value;const country=document.querySelector('#country').value.trim();const city=document.querySelector('#city').value.trim();if(!date||!country||!city)return;rec.textContent=`[THELONIOUS · 출생 정보]\n출생일: ${date}\n현지 출생시각: ${time||'모름'}\n출생국가: ${country}\n출생도시: ${city}\n\n[출생차트 계산 상태]\n아직 계산되지 않음. 천체 위치·상승궁·하우스·애스펙트를 추정하지 말 것.`;result.classList.add('visible');status.textContent='';});
-copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(rec.textContent);status.textContent='복사했어요. 텔로니어스에게 붙여 넣어 주세요.';}catch{status.textContent='자동 복사를 사용할 수 없어요. 위 내용을 길게 눌러 직접 복사해 주세요.';}});
-</script>
-</body>
-</html>
+(()=>{
+"use strict";
+const $=x=>document.getElementById(x);
+const signs=['양자리','황소자리','쌍둥이자리','게자리','사자자리','처녀자리','천칭자리','전갈자리','사수자리','염소자리','물병자리','물고기자리'];
+const bodies=[['태양','Sun'],['달','Moon'],['수성','Mercury'],['금성','Venus'],['화성','Mars'],['목성','Jupiter'],['토성','Saturn'],['천왕성','Uranus'],['해왕성','Neptune'],['명왕성','Pluto']];
+const aspects=[['합',0,8],['육각',60,4],['사각',90,6],['삼각',120,6],['충',180,8]];
+let selected=null,copyText='';
+const norm=x=>(x%360+360)%360;
+const fmt=n=>n.toFixed(2)+'°';
+const zodiac=x=>signs[Math.floor(norm(x)/30)];
+const degree=x=>fmt(norm(x)%30);
+function parts(date,zone){
+const p=new Intl.DateTimeFormat('en-US',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(date);
+const o={};p.forEach(v=>o[v.type]=v.value);
+return [Number(o.year),Number(o.month),Number(o.day),Number(o.hour),Number(o.minute),Number(o.second)];
+}
+function utcBirth(day,tm,zone){
+const [y,m,d]=day.split('-').map(Number),[h,min]=tm.split(':').map(Number);
+if(!y||!m||!d||!Number.isInteger(h)||!Number.isInteger(min))throw Error('출생 날짜와 시간을 정확히 입력해 주세요.');
+const local=Date.UTC(y,m-1,d,h,min,0);
+const v=new Date(local);
+if(v.getUTCFullYear()!==y||v.getUTCMonth()!==m-1||v.getUTCDate()!==d)throw Error('유효하지 않은 날짜예요.');
+const matches=[];
+for(let shift=-14*60;shift<=14*60;shift+=15){
+const candidate=new Date(local-shift*60000);
+const p=parts(candidate,zone);
+if(p[0]===y&&p[1]===m&&p[2]===d&&p[3]===h&&p[4]===min)matches.push(candidate.getTime());
+}
+const unique=[...new Set(matches)];
+if(!unique.length)throw Error('해당 지역에서 존재하지 않는 시각입니다. 서머타임 전환 날짜인지 확인해 주세요.');
+if(unique.length>1)throw Error('서머타임 전환으로 같은 시각이 두 번 존재합니다. 정확한 UTC 시각 확인 후 이용해 주세요.');
+return new Date(unique[0]);
+}
+$('city').addEventListener('input',()=>{selected=null;$('city-selected').textContent='';$('cities').replaceChildren();});
+$('search').addEventListener('click',async()=>{
+const query=$('city').value.trim();if(query.length<2){$('feedback').textContent='도시 이름을 두 글자 이상 입력해 주세요.';return;}
+$('feedback').textContent='도시를 검색하고 있어요…';$('cities').replaceChildren();
+try{
+const u='https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(query)+'&count=8&language=ko&format=json';
+const res=await fetch(u);if(!res.ok)throw Error('검색 서버에 접속할 수 없어요.');
+const data=await res.json(),items=data.results||[];
+if(!items.length){$('feedback').textContent='검색 결과가 없어요. 영문 도시명으로 다시 검색해 보세요.';return;}
+items.forEach(item=>{
+const b=document.createElement('button');b.type='button';b.className='city-option';
+b.textContent=[item.name,item.admin1,item.country].filter(Boolean).join(', ')+' · '+(item.timezone||'시간대 정보 없음');
+b.addEventListener('click',()=>{selected=item;$('city').value=[item.name,item.country].filter(Boolean).join(', ');$('city-selected').textContent='선택됨: '+b.textContent;$('cities').replaceChildren();$('feedback').textContent='';});
+$('cities').append(b);
+});
+$('feedback').textContent='출생 도시를 하나 선택해 주세요.';
+}catch(e){$('feedback').textContent=e.message;}
+});
+$('form').addEventListener('submit',e=>{
+e.preventDefault();$('feedback').textContent='';$('result').classList.remove('show');
+try{
+if(!selected||!selected.timezone)throw Error('먼저 도시를 검색한 다음 검색 결과에서 선택해 주세요.');
+if(!window.Astronomy)throw Error('천체 계산 라이브러리를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');
+const dt=utcBirth($('date').value,$('time').value,selected.timezone);
+const values=bodies.map(([name,body])=>{
+const pos=Astronomy.Ecliptic(Astronomy.GeoVector(body,dt,true));
+return {name,lon:norm(pos.elon)};
+});
+const found=[];
+for(let i=0;i<values.length;i++)for(let j=i+1;j<values.length;j++){
+const a=values[i],b=values[j],diff=Math.abs(a.lon-b.lon),angle=Math.min(diff,360-diff);
+for(const [name,target,orb] of aspects)if(Math.abs(angle-target)<=orb){
+found.push({one:a.name,two:b.name,name,orb:Math.abs(angle-target)});break;
+}
+}
+found.sort((a,b)=>a.orb-b.orb);
+$('planet-rows').replaceChildren();
+for(const p of values){const tr=document.createElement('tr');[p.name,zodiac(p.lon),degree(p.lon)].forEach(t=>{const td=document.createElement('td');td.textContent=t;tr.append(td);});$('planet-rows').append(tr);}
+$('aspects').textContent=found.length?found.map(x=>x.one+' '+x.name+' '+x.two+' (오브 '+fmt(x.orb)+')').join(' · '):'설정된 오브 범위 안에 해당하는 주요 각이 없어요.';
+$('metadata').textContent='출생지: '+selected.name+', '+selected.country+' | 시간대: '+selected.timezone+' | UTC: '+dt.toISOString()+' | 위도: '+selected.latitude+' / 경도: '+selected.longitude;
+const heading='[THELONIOUS · NATAL CHART DATA]\n출생일: '+$('date').value+'\n현지 출생시각: '+$('time').value+'\n출생지: '+selected.name+', '+selected.country+'\n시간대: '+selected.timezone+'\nUTC: '+dt.toISOString()+'\n위도/경도: '+selected.latitude+', '+selected.longitude+'\n체계: Tropical Zodiac, 지구중심 황경(날짜 기준)\n\n[행성 배치]\n';
+copyText=heading+values.map(p=>p.name+': '+zodiac(p.lon)+' '+degree(p.lon)).join('\n')+'\n\n[주요 애스펙트]\n'+(found.map(x=>x.one+' '+x.name+' '+x.two+' / orb '+fmt(x.orb)).join('\n')||'없음')+'\n\n[주의]\n이 데이터에는 상승궁·하우스가 포함되지 않았습니다. 임의로 생성하지 마세요. 계산 결과는 다른 천체력과 검증이 필요합니다.';
+$('record').textContent=copyText;$('result').classList.add('show');$('copy-state').textContent='';
+$('feedback').textContent='계산 완료. 아래 결과를 확인해 주세요.';
+}catch(err){$('feedback').textContent='계산할 수 없어요: '+err.message;}
+});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(copyText);$('copy-state').textContent='복사했어요. 텔로니어스에게 붙여 넣어 주세요.';}catch{$('copy-state').textContent='자동 복사에 실패했어요. 위 기록을 직접 복사해 주세요.';}});
+})();
+</script></body></html>
