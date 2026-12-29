@@ -35,7 +35,7 @@ footer{text-align:center;color:#969097;font-size:11px;line-height:1.9;margin-top
 <div id="result" aria-live="polite"><h2>Ⅱ. Your star record</h2>
 <div class="notice" id="metadata"></div>
 <h2 style="margin-top:24px">Chart wheel · 원형 도표</h2>
-<div class="chart-wrap"><svg id="chart-wheel" class="wheel" viewBox="0 0 620 620" role="img" aria-label="출생차트 원형 도표"></svg><div id="chart-legend" class="legend"></div><p class="chart-note">원형 도표는 Whole Sign 하우스를 시각화한 보조 도표입니다. 행성 라벨은 겹침을 줄이기 위해 약칭으로 표시됩니다.</p></div>
+<div class="chart-wrap"><svg id="chart-wheel" class="wheel" viewBox="0 0 620 620" role="img" aria-label="출생차트 원형 도표"></svg><div id="chart-legend" class="legend"></div><p class="chart-note">원형 도표는 Whole Sign 하우스를 시각화한 보조 도표입니다. 행성 라벨은 겹침을 줄이기 위해 시각적으로 분산했으며, 실제 위치는 금색 점으로 표시합니다.</p></div>
 <h2 style="margin-top:24px">Planetary positions · 행성 위치</h2>
 <table><thead><tr><th>천체</th><th>별자리</th><th>위치</th></tr></thead><tbody id="planet-rows"></tbody></table>
 <h2 style="margin-top:24px">Ascendant · 상승궁</h2><p class="notice" id="asc"></p>
@@ -43,7 +43,7 @@ footer{text-align:center;color:#969097;font-size:11px;line-height:1.9;margin-top
 <h2 style="margin-top:24px">Major aspects · 주요 각</h2><div id="aspects" class="hint"></div>
 <h2 style="margin-top:24px">Ⅲ. For Thelonious</h2><p class="hint">기본 복사 내용에는 행성 배치와 애스펙트만 포함됩니다. 출생 정보는 기본적으로 제외합니다.</p><label class="checkline" for="include-birth"><input type="checkbox" id="include-birth">직접 선택한 경우에만 출생 정보도 함께 복사 (개인정보 주의)</label><pre id="record"></pre><button type="button" id="copy" class="button outline full">COPY FOR THELONIOUS</button><p id="copy-state" class="hint"></p>
 </div></section><p class="quote">“오호. 태어난 순간부터 별들이 꽤 바빴네?”</p>
-<footer>THELONIOUS · CHART BETA 04<br>천체 위치: Astronomy Engine · Tropical Zodiac · 지구중심 황경(날짜 기준)<br>ASC: 평균 항성시 기반 근사 · 하우스: Whole Sign<br>출생정보는 별도로 저장하지 않습니다. 도시 검색어가 Open-Meteo에 전달될 수 있으며, 호스팅 및 외부 스크립트 제공자의 접속 기록이 남을 수 있습니다.<br>점성술 해석은 오락 및 자기성찰을 위한 것입니다. 계산 결과는 전문 천문·점성술 서비스와 대조해 주세요.</footer></main>
+<footer>THELONIOUS · CHART BETA 05<br>천체 위치: Astronomy Engine · Tropical Zodiac · 지구중심 황경(날짜 기준)<br>ASC: 평균 항성시 기반 근사 · 하우스: Whole Sign<br>출생정보는 별도로 저장하지 않습니다. 도시 검색어가 Open-Meteo에 전달될 수 있으며, 호스팅 및 외부 스크립트 제공자의 접속 기록이 남을 수 있습니다.<br>점성술 해석은 오락 및 자기성찰을 위한 것입니다. 계산 결과는 전문 천문·점성술 서비스와 대조해 주세요.</footer></main>
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
 <script>
 (()=>{
@@ -98,52 +98,64 @@ function utcBirth(day,tm,zone){
 }
 function pol(cx,cy,r,deg){const rad=(deg-90)*Math.PI/180;return[cx+r*Math.cos(rad),cy+r*Math.sin(rad)]}
 function svgEl(tag,attrs={}){const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const[k,v]of Object.entries(attrs))el.setAttribute(k,v);return el}
-function renderWheel(values,ascLon,ascSignIndex,houseOf){
-  const svg=$('chart-wheel');
-  const legend=$('chart-legend');
-  svg.innerHTML=''; legend.innerHTML='';
-  const cx=310, cy=310, outer=250, inner=165, planetRing=205, labelRing=135;
-  svg.append(svgEl('circle',{cx,cy,r:outer,fill:'#0f121a',stroke:'#6b5d40','stroke-width':'2'}));
-  svg.append(svgEl('circle',{cx,cy,r:inner,fill:'#0a0d14',stroke:'#40384a','stroke-width':'1.5'}));
+function renderWheel(values,ascLon,ascSignIndex,houseOf,found){
+  const svg=$('chart-wheel'),legend=$('chart-legend');
+  svg.replaceChildren();legend.replaceChildren();
+  const cx=310,cy=310,outer=250,inner=165,planetRing=204,labelRing=142,aspectRing=105;
+  const colorByAspect={'육각':'#7aa9b5','사각':'#b7838a','삼각':'#7a9e86','충':'#c2a16e'};
+  const svgtxt=(x,y,text,size,color,extra={})=>{
+    const el=svgEl('text',{x,y,fill:color,'font-size':size,'text-anchor':'middle','dominant-baseline':'middle',...extra});
+    el.textContent=text;svg.append(el);return el;
+  };
+  svg.append(svgEl('circle',{cx,cy,r:outer,fill:'#0f121a',stroke:'#6b5d40','stroke-width':2}));
+  svg.append(svgEl('circle',{cx,cy,r:inner,fill:'#0a0d14',stroke:'#40384a','stroke-width':1.5}));
   for(let i=0;i<12;i++){
-    const start=ascSignIndex*30+i*30;
-    const [x1,y1]=pol(cx,cy,inner,start), [x2,y2]=pol(cx,cy,outer,start);
-    svg.append(svgEl('line',{x1,y1,x2,y2,stroke:'#544a37','stroke-width':'1'}));
-    const mid=start+15;
+    const start=ascSignIndex*30+i*30,mid=start+15;
+    const [x1,y1]=pol(cx,cy,inner,start),[x2,y2]=pol(cx,cy,outer,start);
+    svg.append(svgEl('line',{x1,y1,x2,y2,stroke:'#544a37','stroke-width':1}));
     const [tx,ty]=pol(cx,cy,228,mid);
-    const glyph=svgEl('text',{x:tx,y:ty,fill:'#d5bd8a','font-size':'24','text-anchor':'middle','dominant-baseline':'middle'});
-    glyph.textContent=signGlyphs[(ascSignIndex+i)%12];
-    svg.append(glyph);
-    const [sx,sy]=pol(cx,cy,188,mid);
-    const signName=svgEl('text',{x:sx,y:sy,fill:'#d9d1c3','font-size':'11','text-anchor':'middle','dominant-baseline':'middle'});
-    signName.textContent=(i+1)+'H';
-    svg.append(signName);
+    svgtxt(tx,ty,signGlyphs[(ascSignIndex+i)%12]+'\uFE0E',25,'#d5bd8a',{'font-family':'Segoe UI Symbol, DejaVu Sans, Noto Sans Symbols 2, serif'});
+    const [hx,hy]=pol(cx,cy,187,mid);
+    svgtxt(hx,hy,(i+1)+'H',11,'#d9d1c3');
   }
-  const ascLineEnd=pol(cx,cy,outer+8,ascLon);
-  const ascLineStart=pol(cx,cy,inner-15,ascLon);
-  svg.append(svgEl('line',{x1:ascLineStart[0],y1:ascLineStart[1],x2:ascLineEnd[0],y2:ascLineEnd[1],stroke:'#f0d899','stroke-width':'3'}));
-  const ascLabelPos=pol(cx,cy,outer+26,ascLon);
-  const ascText=svgEl('text',{x:ascLabelPos[0],y:ascLabelPos[1],fill:'#f0d899','font-size':'12','font-weight':'700','text-anchor':'middle','dominant-baseline':'middle'});
-  ascText.textContent='ASC'; svg.append(ascText);
+  // Draw actual aspects in the central field. Conjunctions are represented by
+  // overlapping positions rather than a zero-length line.
+  const byName=new Map(values.map(p=>[p.name,p]));
+  for(const aspect of found){
+    if(aspect.name==='합'||aspect.orb>5)continue;
+    const a=byName.get(aspect.one),b=byName.get(aspect.two),c=colorByAspect[aspect.name];
+    if(!a||!b||!c)continue;
+    const [x1,y1]=pol(cx,cy,aspectRing,a.lon),[x2,y2]=pol(cx,cy,aspectRing,b.lon);
+    svg.append(svgEl('line',{x1,y1,x2,y2,stroke:c,'stroke-width':'1.25','stroke-opacity':'.72'}));
+  }
+  svg.append(svgEl('circle',{cx,cy,r:aspectRing,fill:'none',stroke:'#514b50','stroke-width':'.7','stroke-opacity':'.65'}));
+  const [ax1,ay1]=pol(cx,cy,inner-14,ascLon),[ax2,ay2]=pol(cx,cy,outer+8,ascLon);
+  svg.append(svgEl('line',{x1:ax1,y1:ay1,x2:ax2,y2:ay2,stroke:'#f0d899','stroke-width':3}));
+  const [atx,aty]=pol(cx,cy,outer+26,ascLon);
+  svgtxt(atx,aty,'ASC',12,'#f0d899',{'font-weight':700});
+  // Distribute labels only; markers remain at their unaltered true longitudes.
   const sorted=[...values].sort((a,b)=>a.lon-b.lon);
-  const adjusted=[];
-  let prevAngle=-999;
-  for(const p of sorted){
-    let a=p.lon; if(a-prevAngle<4) a=prevAngle+4; adjusted.push({...p,plotLon:a}); prevAngle=a;
+  const minGap=9,unwrapped=sorted.map(p=>p.lon);
+  for(let i=1;i<unwrapped.length;i++)unwrapped[i]=Math.max(unwrapped[i],unwrapped[i-1]+minGap);
+  const overflow=unwrapped[unwrapped.length-1]-(unwrapped[0]+360-minGap);
+  if(overflow>0){
+    for(let i=0;i<unwrapped.length;i++)unwrapped[i]-=overflow*i/Math.max(1,unwrapped.length-1);
   }
-  for(const p of adjusted){
-    const [px,py]=pol(cx,cy,planetRing,p.lon);
-    svg.append(svgEl('circle',{cx:px,cy:py,r:4.4,fill:'#f0d899'}));
-    const [lx,ly]=pol(cx,cy,labelRing,p.plotLon);
-    svg.append(svgEl('line',{x1:px,y1:py,x2:lx,y2:ly,stroke:'#7a6a4f','stroke-width':'1'}));
-    const t=svgEl('text',{x:lx,y:ly,fill:'#eee9df','font-size':'18','text-anchor':'middle','dominant-baseline':'middle'});
-    t.textContent=p.glyph; svg.append(t);
+  for(let i=0;i<sorted.length;i++){
+    const p=sorted[i];
+    const [px,py]=pol(cx,cy,planetRing,p.lon),[lx,ly]=pol(cx,cy,labelRing,unwrapped[i]);
+    svg.append(svgEl('circle',{cx:px,cy:py,r:4.2,fill:'#f0d899'}));
+    svg.append(svgEl('line',{x1:px,y1:py,x2:lx,y2:ly,stroke:'#877655','stroke-width':1}));
+    svgtxt(lx,ly,p.glyph+'\uFE0E',19,'#eee9df',{'font-family':'Segoe UI Symbol, DejaVu Sans, Noto Sans Symbols 2, serif'});
     const span=document.createElement('span');
     span.textContent=p.glyph+' '+p.name+' · '+zodiac(p.lon)+' '+degree(p.lon)+' · '+houseOf(p.lon)+'하우스';
     legend.append(span);
   }
-  const centerText=svgEl('text',{x:cx,y:cy-8,fill:'#d5bd8a','font-size':'16','text-anchor':'middle'}); centerText.textContent='THELONIOUS'; svg.append(centerText);
-  const centerSub=svgEl('text',{x:cx,y:cy+16,fill:'#b7ab97','font-size':'11','text-anchor':'middle'}); centerSub.textContent='Tropical · Whole Sign'; svg.append(centerSub);
+  // Put the title below the aspect field to preserve legibility.
+  svgtxt(cx,cy+122,'THELONIOUS',12,'#d5bd8a');
+  const key=document.createElement('p');key.className='chart-note';
+  key.textContent='애스펙트 선: 육각(청록) · 사각(분홍) · 삼각(녹색) · 충(황금). 오브 5° 이내만 표시하며 합은 선을 생략합니다. 행성의 실제 도수는 아래 표를 확인하세요.';
+  legend.after(key);
 }
 function updateCopyText(){copyText=$('include-birth').checked?chartData.replace('[THELONIOUS · NATAL CHART DATA]','[THELONIOUS · NATAL CHART DATA]\n'+privateHeader):chartData;$('record').textContent=copyText;$('copy-state').textContent='';}
 $('city').addEventListener('input',()=>{selected=null;$('city-selected').textContent='';$('cities').replaceChildren();});
@@ -193,7 +205,7 @@ $('form').addEventListener('submit',e=>{
     }
     $('aspects').textContent=found.length?found.map(x=>x.one+' '+x.name+' '+x.two+' (오브 '+fmt(x.orb)+')').join(' · '):'설정된 오브 범위 안에 해당하는 주요 각이 없어요.';
     $('metadata').textContent='출생지: '+selected.name+', '+selected.country+' | 시간대: '+selected.timezone+' | UTC: '+dt.toISOString()+' | 위도: '+selected.latitude+' / 경도: '+selected.longitude;
-    renderWheel(values,ascLon,ascSignIndex,houseOf);
+    renderWheel(values,ascLon,ascSignIndex,houseOf,found);
     privateHeader='출생일: '+$('date').value+'\n현지 출생시각: '+$('time').value+'\n출생지: '+selected.name+', '+selected.country+'\n시간대: '+selected.timezone+'\nUTC: '+dt.toISOString()+'\n위도/경도: '+selected.latitude+', '+selected.longitude+'\n';
     chartData='[THELONIOUS · NATAL CHART DATA]\n체계: Tropical Zodiac, 지구중심 황경(날짜 기준)\n\n[행성 배치]\n'+values.map(p=>p.name+': '+zodiac(p.lon)+' '+degree(p.lon)).join('\n')+'\n\n[상승궁 · ASC]\n'+zodiac(ascLon)+' '+degree(ascLon)+'\n\n[하우스 체계: Whole Sign]\n'+Array.from({length:12},(_,i)=>(i+1)+'하우스: '+signs[(ascSignIndex+i)%12]).join('\n')+'\n\n[행성별 하우스]\n'+values.map(p=>p.name+': '+houseOf(p.lon)+'하우스').join('\n')+'\n\n[주요 애스펙트]\n'+(found.map(x=>x.one+' '+x.name+' '+x.two+' / orb '+fmt(x.orb)).join('\n')||'없음')+'\n\n[주의]\n상승궁은 평균 항성시·황도경사각에 기반한 근삿값입니다. 12하우스는 Whole Sign 체계입니다. 전문 천체력과 교차 검증하고, 확정적 미래 예언으로 취급하지 마세요.';
     $('include-birth').checked=false; updateCopyText();
