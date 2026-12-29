@@ -5,10 +5,10 @@
 :root{color-scheme:dark;--bg:#0b0d15;--gold:#d5bd8a;--text:#eee9df;--muted:#aaa49c;--line:#514834}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 50% 0%,#25243a,#0b0d15 65%);font-family:Georgia,'Noto Serif KR',serif}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.36;background-image:radial-gradient(1px 1px at 10% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 66% 8%,#fff 99%,transparent),radial-gradient(1px 1px at 84% 65%,#fff 99%,transparent);background-size:250px 245px}
-main{position:relative;max-width:760px;margin:auto;padding:65px 20px 90px}header{text-align:center}.ornament{font-size:30px;color:var(--gold)}.eyebrow{font:11px Arial,sans-serif;color:var(--gold);letter-spacing:.3em;margin-top:23px}
+main{position:relative;max-width:840px;margin:auto;padding:65px 20px 90px}header{text-align:center}.ornament{font-size:30px;color:var(--gold)}.eyebrow{font:11px Arial,sans-serif;color:var(--gold);letter-spacing:.3em;margin-top:23px}
 h1{font-weight:400;font-size:clamp(35px,7vw,58px);letter-spacing:.04em;margin:12px 0}.subtitle{font-size:14px;line-height:1.8;color:var(--muted);margin:0 0 36px}
 .panel{background:#11141edb;border:1px solid var(--line);padding:clamp(20px,5vw,36px)}h2{font-weight:400;color:var(--gold);font-size:19px;margin:0 0 14px}
-p{line-height:1.7}.privacy{padding:15px 17px;margin:0 0 22px;border:1px solid #655a45;background:#1d1c23;color:#e6dccd;font:12px/1.9 Arial,sans-serif}.privacy strong{color:var(--gold)}.privacy small{display:block;color:#bbb1a4;margin-top:7px;font-size:11px}.checkline{display:flex;align-items:flex-start;gap:10px;font:12px/1.7 Arial,sans-serif;color:#ded5c8;margin:16px 0}.checkline input{width:auto;flex:none;margin:3px 0;accent-color:var(--gold)}.help,.hint{font-size:12px;color:var(--muted);line-height:1.8}label{display:block;font:12px Arial,sans-serif;color:#e6dac2;margin:18px 0 8px}
+p{line-height:1.7}.privacy{padding:15px 17px;margin:0 0 22px;border:1px solid #655a45;background:#1d1c23;color:#e6dccd;font:12px/1.9 Arial,sans-serif}.privacy strong{color:var(--gold)}.privacy small{display:block;color:#bbb1a4;margin-top:7px;font-size:11px}.help,.hint{font-size:12px;color:var(--muted);line-height:1.8}label{display:block;font:12px Arial,sans-serif;color:#e6dac2;margin:18px 0 8px}
 input,select{width:100%;padding:12px;background:#181c29;border:1px solid #595466;color:var(--text);font-size:15px;border-radius:2px}input:focus,select:focus{outline:1px solid var(--gold)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.button{border:0;background:var(--gold);color:#1d180f;padding:13px 16px;cursor:pointer;font-weight:700;letter-spacing:.05em;min-height:42px}.button:disabled{opacity:.55;cursor:wait}.button.outline{background:transparent;color:var(--gold);border:1px solid var(--gold)}
 .full{width:100%;margin-top:18px}.cityrow{display:flex;gap:8px}.cityrow input{flex:1;min-width:0}.cityrow button{flex:none}
@@ -18,42 +18,49 @@ input,select{width:100%;padding:12px;background:#181c29;border:1px solid #595466
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;border-bottom:1px solid #363442;padding:10px 5px}th{color:var(--gold);font-weight:400}
 pre{white-space:pre-wrap;word-break:break-word;background:#080a11;border:1px solid #444051;padding:14px;font:12px/1.7 Consolas,monospace}
 footer{text-align:center;color:#969097;font-size:11px;line-height:1.9;margin-top:35px}.quote{text-align:center;color:#d8c6a5;font-size:14px;margin:30px 0}
+.checkline{display:flex;align-items:flex-start;gap:10px;font:12px/1.7 Arial,sans-serif;color:#ded5c8;margin:16px 0}.checkline input{width:auto;flex:none;margin:3px 0;accent-color:var(--gold)}
+.chart-wrap{margin-top:18px;padding:14px;background:#0d1017;border:1px solid #3d3646}.chart-note{font-size:12px;color:var(--muted);line-height:1.7;margin-top:10px}.wheel{width:100%;max-width:620px;display:block;margin:0 auto}.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px 10px;margin-top:14px;font-size:12px;color:#ddd5c8}.legend span{display:block;padding:6px 8px;border:1px solid #383243;background:#151823}
 @media(max-width:520px){.grid{grid-template-columns:1fr}.cityrow{flex-wrap:wrap}.cityrow button{width:100%}main{padding-top:35px}}
 </style></head><body><main>
 <header><div class="ornament">✦ ☾ ✦</div><div class="eyebrow">THELONIOUS · ASTROLOGY</div><h1>Written in the Stars</h1><p class="subtitle">당신이 태어난 순간의 하늘을 찾아서.<br>별들이 무슨 말을 하는지 궁금해?</p></header>
 <section class="panel"><h2>Ⅰ. Birth details</h2><p class="help">출생 정보를 입력하면 실제 천문 계산에 기반한 행성 배치와 주요 애스펙트를 작성합니다. 결과는 텔로니어스에게 복사해 가져갈 수 있어요.</p>
-<div class="privacy"><strong>개인정보 안내</strong><br>출생 날짜·시각과 차트 계산 결과는 이 사이트의 서버나 데이터베이스에 저장하지 않습니다. 계산은 이용자의 브라우저에서 이루어집니다. 도시 검색어와 접속 관련 정보는 Open-Meteo에 전달될 수 있고, GitHub Pages 및 외부 스크립트 제공자에는 접속 로그가 남을 수 있습니다.<small>기본 복사 결과에서 생년월일·시각·출생지·좌표는 제외합니다. 다른 캐챗에 보내는 데이터에는 해당 서비스의 개인정보 처리방침이 적용됩니다.</small></div><form id="form">
+<div class="privacy"><strong>개인정보 안내</strong><br>출생 날짜·시각과 차트 계산 결과는 이 사이트의 서버나 데이터베이스에 저장하지 않습니다. 계산은 이용자의 브라우저에서 이루어집니다. 도시 검색어와 접속 관련 정보는 Open-Meteo에 전달될 수 있고, GitHub Pages 및 외부 스크립트 제공자에는 접속 로그가 남을 수 있습니다.<small>기본 복사 결과에서 생년월일·시각·출생지·좌표는 제외합니다. 다른 캐챗에 보내는 데이터에는 해당 서비스의 개인정보 처리방침이 적용됩니다.</small></div>
+<form id="form">
 <label for="date">출생일 · Birth date</label><input id="date" type="date" min="1900-01-01" max="2099-12-31" required>
 <div class="grid"><div><label for="time">출생 시각 · Local time</label><input id="time" type="time" required></div><div><label for="city">출생 도시 · City</label><input id="city" placeholder="Seoul / 서울" required></div></div>
 <label>출생 도시 검색 · 정확한 위치와 당시 시간대 확인</label>
 <div class="cityrow"><button type="button" id="search" class="button outline">도시 검색</button><span id="city-selected" role="status"></span></div><div id="cities"></div>
-<p class="hint">국가 이름도 함께 검색할 수 있어요. 검색 결과에서 정확한 도시를 선택해야 합니다. 출생 시각을 모르면 정확한 차트 계산 대신 기존 기본 운세를 이용해 주세요.</p>
+<p class="hint">국가 이름도 함께 검색할 수 있어요. 검색 결과에서 정확한 도시를 선택해야 합니다. 출생 시각을 모르면 정확한 차트 계산 대신 기본 운세 상담을 이용해 주세요.</p>
 <button id="calculate" type="submit" class="button full">CALCULATE MY STARS ✦</button><p id="feedback" role="status" class="hint"></p></form>
 <div id="result" aria-live="polite"><h2>Ⅱ. Your star record</h2>
-<div class="notice" id="metadata"></div><h2 style="margin-top:24px">Planetary positions · 행성 위치</h2>
+<div class="notice" id="metadata"></div>
+<h2 style="margin-top:24px">Chart wheel · 원형 도표</h2>
+<div class="chart-wrap"><svg id="chart-wheel" class="wheel" viewBox="0 0 620 620" role="img" aria-label="출생차트 원형 도표"></svg><div id="chart-legend" class="legend"></div><p class="chart-note">원형 도표는 Whole Sign 하우스를 시각화한 보조 도표입니다. 행성 라벨은 겹침을 줄이기 위해 약칭으로 표시됩니다.</p></div>
+<h2 style="margin-top:24px">Planetary positions · 행성 위치</h2>
 <table><thead><tr><th>천체</th><th>별자리</th><th>위치</th></tr></thead><tbody id="planet-rows"></tbody></table>
-<h2 style="margin-top:24px">Ascendant · 상승궁</h2><p class="notice" id="asc"></p><h2 style="margin-top:24px">Whole Sign · 12하우스</h2><p class="hint">상승궁이 속한 별자리 전체를 1하우스로 사용합니다. 하우스 경계는 별자리마다 0°에서 시작해요.</p><table><thead><tr><th>하우스</th><th>별자리</th><th>행성</th></tr></thead><tbody id="house-rows"></tbody></table><h2 style="margin-top:24px">Major aspects · 주요 각</h2><div id="aspects" class="hint"></div>
+<h2 style="margin-top:24px">Ascendant · 상승궁</h2><p class="notice" id="asc"></p>
+<h2 style="margin-top:24px">Whole Sign · 12하우스</h2><p class="hint">상승궁이 속한 별자리 전체를 1하우스로 사용합니다. 하우스 경계는 별자리마다 0°에서 시작해요.</p><table><thead><tr><th>하우스</th><th>별자리</th><th>행성</th></tr></thead><tbody id="house-rows"></tbody></table>
+<h2 style="margin-top:24px">Major aspects · 주요 각</h2><div id="aspects" class="hint"></div>
 <h2 style="margin-top:24px">Ⅲ. For Thelonious</h2><p class="hint">기본 복사 내용에는 행성 배치와 애스펙트만 포함됩니다. 출생 정보는 기본적으로 제외합니다.</p><label class="checkline" for="include-birth"><input type="checkbox" id="include-birth">직접 선택한 경우에만 출생 정보도 함께 복사 (개인정보 주의)</label><pre id="record"></pre><button type="button" id="copy" class="button outline full">COPY FOR THELONIOUS</button><p id="copy-state" class="hint"></p>
 </div></section><p class="quote">“오호. 태어난 순간부터 별들이 꽤 바빴네?”</p>
-<footer>THELONIOUS · CHART BETA 03<br>천체 위치: Astronomy Engine · Tropical Zodiac · 지구중심 황경(날짜 기준)<br>ASC: 평균 항성시 기반 근사 · 하우스: Whole Sign<br>출생정보는 별도로 저장하지 않습니다. 도시 검색어가 Open-Meteo에 전달될 수 있으며, 호스팅 및 외부 스크립트 제공자의 접속 기록이 남을 수 있습니다.<br>점성술 해석은 오락 및 자기성찰을 위한 것입니다. 계산 결과는 전문 천문·점성술 서비스와 대조해 주세요.</footer></main>
+<footer>THELONIOUS · CHART BETA 04<br>천체 위치: Astronomy Engine · Tropical Zodiac · 지구중심 황경(날짜 기준)<br>ASC: 평균 항성시 기반 근사 · 하우스: Whole Sign<br>출생정보는 별도로 저장하지 않습니다. 도시 검색어가 Open-Meteo에 전달될 수 있으며, 호스팅 및 외부 스크립트 제공자의 접속 기록이 남을 수 있습니다.<br>점성술 해석은 오락 및 자기성찰을 위한 것입니다. 계산 결과는 전문 천문·점성술 서비스와 대조해 주세요.</footer></main>
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
 <script>
 (()=>{
 "use strict";
 const $=x=>document.getElementById(x);
 const signs=['양자리','황소자리','쌍둥이자리','게자리','사자자리','처녀자리','천칭자리','전갈자리','사수자리','염소자리','물병자리','물고기자리'];
-const bodies=[['태양','Sun'],['달','Moon'],['수성','Mercury'],['금성','Venus'],['화성','Mars'],['목성','Jupiter'],['토성','Saturn'],['천왕성','Uranus'],['해왕성','Neptune'],['명왕성','Pluto']];
+const signGlyphs=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+const bodies=[['태양','Sun','☉'],['달','Moon','☽'],['수성','Mercury','☿'],['금성','Venus','♀'],['화성','Mars','♂'],['목성','Jupiter','♃'],['토성','Saturn','♄'],['천왕성','Uranus','♅'],['해왕성','Neptune','♆'],['명왕성','Pluto','♇']];
 const aspects=[['합',0,8],['육각',60,4],['사각',90,6],['삼각',120,6],['충',180,8]];
 let selected=null,copyText='',privateHeader='',chartData='';
 const norm=x=>(x%360+360)%360;
 const fmt=n=>n.toFixed(2)+'°';
 const zodiac=x=>signs[Math.floor(norm(x)/30)];
 const degree=x=>fmt(norm(x)%30);
-// JD(UTC) -> Greenwich mean sidereal time, mean obliquity (Meeus approximation).
 function calcAscendant(utc, latitude, longitude){
   const lat=Number(latitude),lon=Number(longitude);
   if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)throw Error('유효하지 않은 출생지 좌표입니다.');
-  // Near the poles the ascendant becomes discontinuous or convention-dependent.
   if(Math.abs(lat)>=66.5)throw Error('극권의 상승궁은 현재 지원하지 않습니다. 별도 전문 계산기를 이용해 주세요.');
   const jd=utc.getTime()/86400000+2440587.5;
   const T=(jd-2451545)/36525;
@@ -68,86 +75,131 @@ function calcAscendant(utc, latitude, longitude){
   return asc;
 }
 function parts(date,zone){
-const p=new Intl.DateTimeFormat('en-US',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(date);
-const o={};p.forEach(v=>o[v.type]=v.value);
-return [Number(o.year),Number(o.month),Number(o.day),Number(o.hour),Number(o.minute),Number(o.second)];
+  const p=new Intl.DateTimeFormat('en-US',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(date);
+  const o={};p.forEach(v=>o[v.type]=v.value);
+  return [Number(o.year),Number(o.month),Number(o.day),Number(o.hour),Number(o.minute),Number(o.second)];
 }
 function utcBirth(day,tm,zone){
-const [y,m,d]=day.split('-').map(Number),[h,min]=tm.split(':').map(Number);
-if(!y||!m||!d||!Number.isInteger(h)||!Number.isInteger(min))throw Error('출생 날짜와 시간을 정확히 입력해 주세요.');
-const local=Date.UTC(y,m-1,d,h,min,0);
-const v=new Date(local);
-if(v.getUTCFullYear()!==y||v.getUTCMonth()!==m-1||v.getUTCDate()!==d)throw Error('유효하지 않은 날짜예요.');
-const matches=[];
-for(let shift=-14*60;shift<=14*60;shift+=15){
-const candidate=new Date(local-shift*60000);
-const p=parts(candidate,zone);
-if(p[0]===y&&p[1]===m&&p[2]===d&&p[3]===h&&p[4]===min)matches.push(candidate.getTime());
+  const [y,m,d]=day.split('-').map(Number),[h,min]=tm.split(':').map(Number);
+  if(!y||!m||!d||!Number.isInteger(h)||!Number.isInteger(min))throw Error('출생 날짜와 시간을 정확히 입력해 주세요.');
+  const local=Date.UTC(y,m-1,d,h,min,0);
+  const v=new Date(local);
+  if(v.getUTCFullYear()!==y||v.getUTCMonth()!==m-1||v.getUTCDate()!==d)throw Error('유효하지 않은 날짜예요.');
+  const matches=[];
+  for(let shift=-14*60;shift<=14*60;shift+=15){
+    const candidate=new Date(local-shift*60000);
+    const p=parts(candidate,zone);
+    if(p[0]===y&&p[1]===m&&p[2]===d&&p[3]===h&&p[4]===min)matches.push(candidate.getTime());
+  }
+  const unique=[...new Set(matches)];
+  if(!unique.length)throw Error('해당 지역에서 존재하지 않는 시각입니다. 서머타임 전환 날짜인지 확인해 주세요.');
+  if(unique.length>1)throw Error('서머타임 전환으로 같은 시각이 두 번 존재합니다. 정확한 UTC 시각 확인 후 이용해 주세요.');
+  return new Date(unique[0]);
 }
-const unique=[...new Set(matches)];
-if(!unique.length)throw Error('해당 지역에서 존재하지 않는 시각입니다. 서머타임 전환 날짜인지 확인해 주세요.');
-if(unique.length>1)throw Error('서머타임 전환으로 같은 시각이 두 번 존재합니다. 정확한 UTC 시각 확인 후 이용해 주세요.');
-return new Date(unique[0]);
+function pol(cx,cy,r,deg){const rad=(deg-90)*Math.PI/180;return[cx+r*Math.cos(rad),cy+r*Math.sin(rad)]}
+function svgEl(tag,attrs={}){const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const[k,v]of Object.entries(attrs))el.setAttribute(k,v);return el}
+function renderWheel(values,ascLon,ascSignIndex,houseOf){
+  const svg=$('chart-wheel');
+  const legend=$('chart-legend');
+  svg.innerHTML=''; legend.innerHTML='';
+  const cx=310, cy=310, outer=250, inner=165, planetRing=205, labelRing=135;
+  svg.append(svgEl('circle',{cx,cy,r:outer,fill:'#0f121a',stroke:'#6b5d40','stroke-width':'2'}));
+  svg.append(svgEl('circle',{cx,cy,r:inner,fill:'#0a0d14',stroke:'#40384a','stroke-width':'1.5'}));
+  for(let i=0;i<12;i++){
+    const start=ascSignIndex*30+i*30;
+    const [x1,y1]=pol(cx,cy,inner,start), [x2,y2]=pol(cx,cy,outer,start);
+    svg.append(svgEl('line',{x1,y1,x2,y2,stroke:'#544a37','stroke-width':'1'}));
+    const mid=start+15;
+    const [tx,ty]=pol(cx,cy,228,mid);
+    const glyph=svgEl('text',{x:tx,y:ty,fill:'#d5bd8a','font-size':'24','text-anchor':'middle','dominant-baseline':'middle'});
+    glyph.textContent=signGlyphs[(ascSignIndex+i)%12];
+    svg.append(glyph);
+    const [sx,sy]=pol(cx,cy,188,mid);
+    const signName=svgEl('text',{x:sx,y:sy,fill:'#d9d1c3','font-size':'11','text-anchor':'middle','dominant-baseline':'middle'});
+    signName.textContent=(i+1)+'H';
+    svg.append(signName);
+  }
+  const ascLineEnd=pol(cx,cy,outer+8,ascLon);
+  const ascLineStart=pol(cx,cy,inner-15,ascLon);
+  svg.append(svgEl('line',{x1:ascLineStart[0],y1:ascLineStart[1],x2:ascLineEnd[0],y2:ascLineEnd[1],stroke:'#f0d899','stroke-width':'3'}));
+  const ascLabelPos=pol(cx,cy,outer+26,ascLon);
+  const ascText=svgEl('text',{x:ascLabelPos[0],y:ascLabelPos[1],fill:'#f0d899','font-size':'12','font-weight':'700','text-anchor':'middle','dominant-baseline':'middle'});
+  ascText.textContent='ASC'; svg.append(ascText);
+  const sorted=[...values].sort((a,b)=>a.lon-b.lon);
+  const adjusted=[];
+  let prevAngle=-999;
+  for(const p of sorted){
+    let a=p.lon; if(a-prevAngle<4) a=prevAngle+4; adjusted.push({...p,plotLon:a}); prevAngle=a;
+  }
+  for(const p of adjusted){
+    const [px,py]=pol(cx,cy,planetRing,p.lon);
+    svg.append(svgEl('circle',{cx:px,cy:py,r:4.4,fill:'#f0d899'}));
+    const [lx,ly]=pol(cx,cy,labelRing,p.plotLon);
+    svg.append(svgEl('line',{x1:px,y1:py,x2:lx,y2:ly,stroke:'#7a6a4f','stroke-width':'1'}));
+    const t=svgEl('text',{x:lx,y:ly,fill:'#eee9df','font-size':'18','text-anchor':'middle','dominant-baseline':'middle'});
+    t.textContent=p.glyph; svg.append(t);
+    const span=document.createElement('span');
+    span.textContent=p.glyph+' '+p.name+' · '+zodiac(p.lon)+' '+degree(p.lon)+' · '+houseOf(p.lon)+'하우스';
+    legend.append(span);
+  }
+  const centerText=svgEl('text',{x:cx,y:cy-8,fill:'#d5bd8a','font-size':'16','text-anchor':'middle'}); centerText.textContent='THELONIOUS'; svg.append(centerText);
+  const centerSub=svgEl('text',{x:cx,y:cy+16,fill:'#b7ab97','font-size':'11','text-anchor':'middle'}); centerSub.textContent='Tropical · Whole Sign'; svg.append(centerSub);
 }
+function updateCopyText(){copyText=$('include-birth').checked?chartData.replace('[THELONIOUS · NATAL CHART DATA]','[THELONIOUS · NATAL CHART DATA]\n'+privateHeader):chartData;$('record').textContent=copyText;$('copy-state').textContent='';}
 $('city').addEventListener('input',()=>{selected=null;$('city-selected').textContent='';$('cities').replaceChildren();});
 $('search').addEventListener('click',async()=>{
-const query=$('city').value.trim();if(query.length<2){$('feedback').textContent='도시 이름을 두 글자 이상 입력해 주세요.';return;}
-$('feedback').textContent='도시를 검색하고 있어요…';$('cities').replaceChildren();
-try{
-const u='https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(query)+'&count=8&language=ko&format=json';
-const res=await fetch(u);if(!res.ok)throw Error('검색 서버에 접속할 수 없어요.');
-const data=await res.json(),items=data.results||[];
-if(!items.length){$('feedback').textContent='검색 결과가 없어요. 영문 도시명으로 다시 검색해 보세요.';return;}
-items.forEach(item=>{
-const b=document.createElement('button');b.type='button';b.className='city-option';
-b.textContent=[item.name,item.admin1,item.country].filter(Boolean).join(', ')+' · '+(item.timezone||'시간대 정보 없음');
-b.addEventListener('click',()=>{selected=item;$('city').value=[item.name,item.country].filter(Boolean).join(', ');$('city-selected').textContent='선택됨: '+b.textContent;$('cities').replaceChildren();$('feedback').textContent='';});
-$('cities').append(b);
-});
-$('feedback').textContent='출생 도시를 하나 선택해 주세요.';
-}catch(e){$('feedback').textContent=e.message;}
+  const query=$('city').value.trim();if(query.length<2){$('feedback').textContent='도시 이름을 두 글자 이상 입력해 주세요.';return;}
+  $('feedback').textContent='도시를 검색하고 있어요…';$('cities').replaceChildren();
+  try{
+    const u='https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(query)+'&count=8&language=ko&format=json';
+    const res=await fetch(u);if(!res.ok)throw Error('검색 서버에 접속할 수 없어요.');
+    const data=await res.json(),items=data.results||[];
+    if(!items.length){$('feedback').textContent='검색 결과가 없어요. 영문 도시명으로 다시 검색해 보세요.';return;}
+    items.forEach(item=>{
+      const b=document.createElement('button');b.type='button';b.className='city-option';
+      b.textContent=[item.name,item.admin1,item.country].filter(Boolean).join(', ')+' · '+(item.timezone||'시간대 정보 없음');
+      b.addEventListener('click',()=>{selected=item;$('city').value=[item.name,item.country].filter(Boolean).join(', ');$('city-selected').textContent='선택됨: '+b.textContent;$('cities').replaceChildren();$('feedback').textContent='';});
+      $('cities').append(b);
+    });
+    $('feedback').textContent='출생 도시를 하나 선택해 주세요.';
+  }catch(e){$('feedback').textContent=e.message;}
 });
 $('form').addEventListener('submit',e=>{
-e.preventDefault();$('feedback').textContent='';$('result').classList.remove('show');
-try{
-if(!selected||!selected.timezone)throw Error('먼저 도시를 검색한 다음 검색 결과에서 선택해 주세요.');
-if(!window.Astronomy)throw Error('천체 계산 라이브러리를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');
-const dt=utcBirth($('date').value,$('time').value,selected.timezone);
-const values=bodies.map(([name,body])=>{
-const pos=Astronomy.Ecliptic(Astronomy.GeoVector(body,dt,true));
-return {name,lon:norm(pos.elon)};
+  e.preventDefault();$('feedback').textContent='';$('result').classList.remove('show');
+  try{
+    if(!selected||!selected.timezone)throw Error('먼저 도시를 검색한 다음 검색 결과에서 선택해 주세요.');
+    if(!window.Astronomy)throw Error('천체 계산 라이브러리를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');
+    const dt=utcBirth($('date').value,$('time').value,selected.timezone);
+    const values=bodies.map(([name,body,glyph])=>{const pos=Astronomy.Ecliptic(Astronomy.GeoVector(body,dt,true));return {name,lon:norm(pos.elon),glyph};});
+    const found=[];
+    for(let i=0;i<values.length;i++)for(let j=i+1;j<values.length;j++){
+      const a=values[i],b=values[j],diff=Math.abs(a.lon-b.lon),angle=Math.min(diff,360-diff);
+      for(const [name,target,orb] of aspects)if(Math.abs(angle-target)<=orb){found.push({one:a.name,two:b.name,name,orb:Math.abs(angle-target)});break;}
+    }
+    found.sort((a,b)=>a.orb-b.orb);
+    const ascLon=calcAscendant(dt,selected.latitude,selected.longitude);
+    const ascSignIndex=Math.floor(ascLon/30);
+    const houseOf=lon=>(Math.floor(norm(lon)/30)-ascSignIndex+12)%12+1;
+    $('planet-rows').replaceChildren();
+    for(const p of values){const tr=document.createElement('tr');[p.name,zodiac(p.lon),degree(p.lon)].forEach(t=>{const td=document.createElement('td');td.textContent=t;tr.append(td);});$('planet-rows').append(tr);}
+    $('asc').textContent=zodiac(ascLon)+' '+degree(ascLon)+' · 기준: 평균 항성시·평균 황도경사각의 근사 계산';
+    $('house-rows').replaceChildren();
+    for(let house=1;house<=12;house++){
+      const sign=signs[(ascSignIndex+house-1)%12];
+      const inhabitants=values.filter(p=>houseOf(p.lon)===house).map(p=>p.name).join(', ')||'—';
+      const tr=document.createElement('tr');
+      [house+'하우스',sign,inhabitants].forEach(v=>{const cell=document.createElement('td');cell.textContent=v;tr.append(cell);});
+      $('house-rows').append(tr);
+    }
+    $('aspects').textContent=found.length?found.map(x=>x.one+' '+x.name+' '+x.two+' (오브 '+fmt(x.orb)+')').join(' · '):'설정된 오브 범위 안에 해당하는 주요 각이 없어요.';
+    $('metadata').textContent='출생지: '+selected.name+', '+selected.country+' | 시간대: '+selected.timezone+' | UTC: '+dt.toISOString()+' | 위도: '+selected.latitude+' / 경도: '+selected.longitude;
+    renderWheel(values,ascLon,ascSignIndex,houseOf);
+    privateHeader='출생일: '+$('date').value+'\n현지 출생시각: '+$('time').value+'\n출생지: '+selected.name+', '+selected.country+'\n시간대: '+selected.timezone+'\nUTC: '+dt.toISOString()+'\n위도/경도: '+selected.latitude+', '+selected.longitude+'\n';
+    chartData='[THELONIOUS · NATAL CHART DATA]\n체계: Tropical Zodiac, 지구중심 황경(날짜 기준)\n\n[행성 배치]\n'+values.map(p=>p.name+': '+zodiac(p.lon)+' '+degree(p.lon)).join('\n')+'\n\n[상승궁 · ASC]\n'+zodiac(ascLon)+' '+degree(ascLon)+'\n\n[하우스 체계: Whole Sign]\n'+Array.from({length:12},(_,i)=>(i+1)+'하우스: '+signs[(ascSignIndex+i)%12]).join('\n')+'\n\n[행성별 하우스]\n'+values.map(p=>p.name+': '+houseOf(p.lon)+'하우스').join('\n')+'\n\n[주요 애스펙트]\n'+(found.map(x=>x.one+' '+x.name+' '+x.two+' / orb '+fmt(x.orb)).join('\n')||'없음')+'\n\n[주의]\n상승궁은 평균 항성시·황도경사각에 기반한 근삿값입니다. 12하우스는 Whole Sign 체계입니다. 전문 천체력과 교차 검증하고, 확정적 미래 예언으로 취급하지 마세요.';
+    $('include-birth').checked=false; updateCopyText();
+    $('result').classList.add('show'); $('feedback').textContent='계산 완료. 아래 결과를 확인해 주세요.';
+  }catch(err){$('feedback').textContent='계산할 수 없어요: '+err.message;}
 });
-const found=[];
-for(let i=0;i<values.length;i++)for(let j=i+1;j<values.length;j++){
-const a=values[i],b=values[j],diff=Math.abs(a.lon-b.lon),angle=Math.min(diff,360-diff);
-for(const [name,target,orb] of aspects)if(Math.abs(angle-target)<=orb){
-found.push({one:a.name,two:b.name,name,orb:Math.abs(angle-target)});break;
-}
-}
-found.sort((a,b)=>a.orb-b.orb);
-const ascLon=calcAscendant(dt,selected.latitude,selected.longitude);
-const ascSignIndex=Math.floor(ascLon/30);
-const houseOf=lon=>(Math.floor(norm(lon)/30)-ascSignIndex+12)%12+1;
-$('asc').textContent=zodiac(ascLon)+' '+degree(ascLon)+' · 기준: 평균 항성시·평균 황도경사각의 근사 계산';
-$('house-rows').replaceChildren();
-for(let house=1;house<=12;house++){
- const sign=signs[(ascSignIndex+house-1)%12];
- const inhabitants=values.filter(p=>houseOf(p.lon)===house).map(p=>p.name).join(', ')||'—';
- const tr=document.createElement('tr');
- [house+'하우스',sign,inhabitants].forEach(v=>{const cell=document.createElement('td');cell.textContent=v;tr.append(cell);});
- $('house-rows').append(tr);
-}
-$('planet-rows').replaceChildren();
-for(const p of values){const tr=document.createElement('tr');[p.name,zodiac(p.lon),degree(p.lon)].forEach(t=>{const td=document.createElement('td');td.textContent=t;tr.append(td);});$('planet-rows').append(tr);}
-$('aspects').textContent=found.length?found.map(x=>x.one+' '+x.name+' '+x.two+' (오브 '+fmt(x.orb)+')').join(' · '):'설정된 오브 범위 안에 해당하는 주요 각이 없어요.';
-$('metadata').textContent='출생지: '+selected.name+', '+selected.country+' | 시간대: '+selected.timezone+' | UTC: '+dt.toISOString()+' | 위도: '+selected.latitude+' / 경도: '+selected.longitude;
-privateHeader='출생일: '+$('date').value+'\n현지 출생시각: '+$('time').value+'\n출생지: '+selected.name+', '+selected.country+'\n시간대: '+selected.timezone+'\nUTC: '+dt.toISOString()+'\n위도/경도: '+selected.latitude+', '+selected.longitude+'\n';
-chartData='[THELONIOUS · NATAL CHART DATA]\n체계: Tropical Zodiac, 지구중심 황경(날짜 기준)\n\n[행성 배치]\n'+values.map(p=>p.name+': '+zodiac(p.lon)+' '+degree(p.lon)).join('\n')+'\n\n[상승궁 · ASC]\n'+zodiac(ascLon)+' '+degree(ascLon)+'\n\n[하우스 체계: Whole Sign]\n'+Array.from({length:12},(_,i)=>(i+1)+'하우스: '+signs[(ascSignIndex+i)%12]).join('\n')+'\n\n[행성별 하우스]\n'+values.map(p=>p.name+': '+houseOf(p.lon)+'하우스').join('\n')+'\n\n[주요 애스펙트]\n'+(found.map(x=>x.one+' '+x.name+' '+x.two+' / orb '+fmt(x.orb)).join('\n')||'없음')+'\n\n[주의]\n상승궁은 평균 항성시·황도경사각에 기반한 근삿값입니다. 12하우스는 Whole Sign 체계입니다. 전문 천체력과 교차 검증하고, 확정적 미래 예언으로 취급하지 마세요.';
-$('include-birth').checked=false;updateCopyText();$('result').classList.add('show');$('copy-state').textContent='';
-$('feedback').textContent='계산 완료. 아래 결과를 확인해 주세요.';
-}catch(err){$('feedback').textContent='계산할 수 없어요: '+err.message;}
-});
-function updateCopyText(){copyText=$('include-birth').checked?chartData.replace('[THELONIOUS · NATAL CHART DATA]','[THELONIOUS · NATAL CHART DATA]\n'+privateHeader):chartData;$('record').textContent=copyText;$('copy-state').textContent='';}
 $('include-birth').addEventListener('change',updateCopyText);
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(copyText);$('copy-state').textContent='복사했어요. 텔로니어스에게 붙여 넣어 주세요.';}catch{$('copy-state').textContent='자동 복사에 실패했어요. 위 기록을 직접 복사해 주세요.';}});
 })();
